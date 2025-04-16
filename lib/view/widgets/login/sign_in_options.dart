@@ -4,8 +4,8 @@ import 'package:trendy_shop/utils/styles/colors.dart';
 import 'package:trendy_shop/utils/styles/text.dart';
 
 class SignInOptions extends StatelessWidget {
-  const SignInOptions({super.key});
-
+  const SignInOptions({super.key, required this.onTap});
+final void Function() onTap;
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -16,9 +16,7 @@ class SignInOptions extends StatelessWidget {
           style: title1.copyWith(color: Colors.black87),
         ),
         GestureDetector(
-          onTap: () {
-            // TODO: Navigate to sign up screen
-          },
+          onTap: onTap,
           child: Text(
             'Sign Up'.tr,
             style: title2.copyWith(color: AppColors.appBordersColor),

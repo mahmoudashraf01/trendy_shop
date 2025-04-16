@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:trendy_shop/controllers/auth/login.dart';
+import 'package:trendy_shop/core/constants/app_routers.dart';
 import 'package:trendy_shop/utils/styles/text.dart';
 import 'package:trendy_shop/view/widgets/login/build_email_field.dart';
 import 'package:trendy_shop/view/widgets/login/build_password_field.dart';
@@ -18,25 +20,19 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
   bool _rememberMe = false;
 
   @override
-  void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    LoginControllerImp loginController = Get.put(LoginControllerImp());
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        leading: MyBackButton(),
+        leading: MyBackButton(
+          onPressed: () => Get.toNamed(AppRouters.onBoarding),
+        ),
         title: Text(
           'Sign in'.tr,
           style: h3Bold.copyWith(color: Colors.black54),
@@ -66,11 +62,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 50),
 
                 // Email Field
-                EmailField(emailController: _emailController),
+                EmailField(emailController: loginController.emailController),
                 const SizedBox(height: 20),
 
                 // Password Field
-                PasswordField(passwordController: _passwordController),
+                PasswordField(
+                  passwordController: loginController.passwordController,
+                ),
                 const SizedBox(height: 20),
 
                 // Remember me and Forgot Password
@@ -93,7 +91,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 20),
 
                 // Sign Up Option
-                SignInOptions(),
+                SignInOptions(onTap: loginController.goToSignUp),
               ],
             ),
           ),
